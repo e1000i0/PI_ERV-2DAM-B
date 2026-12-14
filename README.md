@@ -88,7 +88,7 @@ Scrum con sprints de 2 semanas lectivas. El desarrollo termina en abril; mayo se
 
 ## Estado
 
-🟡 **Sprint S1 completado.** Ya están disponibles el esqueleto de la API, el entorno con Docker Compose y la verificación en GitHub Actions. El trabajo de autenticación ha empezado con la conexión de la API a MySQL.
+🟡 **Sprint S1 completado.** Ya están disponibles el entorno con Docker Compose y la verificación en GitHub Actions. La API permite registrar usuarios en MySQL. El inicio de sesión con JWT está pendiente.
 
 ## Licencia
 
@@ -147,3 +147,15 @@ Desde `backend/`, con Java 21:
 GitHub Actions ejecuta `./mvnw verify` con Java 21 en cada pull request a `main`.
 
 Las pruebas usan una base de datos H2 en memoria. Si ejecutas la API desde el equipo, exporta `MYSQL_PASSWORD` con la contraseña del usuario de MySQL. Los valores por defecto son `localhost`, puerto `3306`, base `hanger_db` y usuario `hanger`. Si tu instalación usa otros valores, configura `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE` y `MYSQL_USER` en el entorno de la API. Compose pasa la configuración al contenedor automáticamente.
+
+### Registrar un usuario
+
+Envía el nombre de usuario, el correo y la contraseña a `POST /api/auth/registro`.
+
+```bash
+curl -i http://localhost:8080/api/auth/registro \
+  -H 'Content-Type: application/json' \
+  -d '{"nombreUsuario":"ejemplo","email":"ejemplo@example.test","contrasena":"frase de prueba larga"}'
+```
+
+El registro responde `201 Created` con el identificador de la cuenta (`{"id":1}`). El nombre admite hasta 50 caracteres, el correo hasta 120 y la contraseña de 15 a 128. Si la validación falla, responde `400 Bad Request` e indica los campos inválidos. Si el nombre o el correo ya están en uso, responde `409 Conflict`.
