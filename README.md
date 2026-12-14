@@ -88,7 +88,7 @@ Scrum con sprints de 2 semanas lectivas. El desarrollo termina en abril; mayo se
 
 ## Estado
 
-🟡 **Fase de diseño completada.** Documentación, arquitectura y modelo de datos listos. Sprint S1 en curso: ya hay esqueleto de la API (Spring Boot y comprobación de salud), entorno con Docker Compose (API, MySQL y Garage) y verificación en GitHub Actions.
+🟡 **Sprint S1 completado.** Ya están disponibles el esqueleto de la API, el entorno con Docker Compose y la verificación en GitHub Actions. El trabajo de autenticación ha empezado con la conexión de la API a MySQL.
 
 ## Licencia
 
@@ -145,3 +145,5 @@ Desde `backend/`, con Java 21:
 | Arrancar la API | `.\mvnw.cmd spring-boot:run` | `./mvnw spring-boot:run` |
 
 GitHub Actions ejecuta `./mvnw verify` con Java 21 en cada pull request a `main`.
+
+Las pruebas usan una base de datos H2 en memoria. Si ejecutas la API desde el equipo, exporta `MYSQL_PASSWORD` con la contraseña del usuario de MySQL. Los valores por defecto son `localhost`, puerto `3306`, base `hanger_db` y usuario `hanger`. Si tu instalación usa otros valores, configura `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE` y `MYSQL_USER` en el entorno de la API. Compose pasa la configuración al contenedor automáticamente.
